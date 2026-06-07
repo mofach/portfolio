@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Mengaktifkan selektor class untuk Dark Mode */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: #0093ad;
+  --color-secondary: #182958;
+  --color-light: #ffffff;
+
+  /* Aturan Radius Anda */
+  --radius-card: 12px;
+  --radius-inner: 8px; /* Contoh: Card 12px - Padding 4px */
+}
+
+@layer base {
+  :root {
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+  }
+  .dark {
+    --bg-color: #0a0f1c; /* Latar belakang gelap dengan hint navy dari warna sekunder Anda */
+    --text-color: #f1f5f9;
+  }
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  /* Utility Glassmorphism Mode Terang */
+  .glass {
+    @apply bg-white/60 backdrop-blur-lg border border-white/40 shadow-sm;
+  }
+  /* Utility Glassmorphism Mode Gelap */
+  .dark .glass {
+    @apply bg-slate-900/50 backdrop-blur-lg border border-white/10 shadow-md;
+  }
+
+  /* Aturan Pill Shape (Tinggi dibagi dua otomatis tercapai dengan rounded-full di CSS/Tailwind) */
+  .pill {
+    @apply rounded-full px-6 py-2;
+  }
+}
