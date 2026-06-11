@@ -82,7 +82,7 @@ export default function Home() {
           <div className="absolute bottom-[10%] w-[80%] h-16 bg-white/20 dark:bg-black/20 backdrop-blur-md rounded-[100%] border-t border-white/40 shadow-2xl -z-10 transform -rotate-6"></div>
 
           <img
-            src="/me1.png"
+            src="/me1.webp"
             alt="Aqil sitting sideways"
             className="absolute bottom-[12%] md:bottom-[5%] right-0 w-[120%] md:w-[150%] max-w-none object-contain drop-shadow-2xl scale-110 origin-bottom hover:scale-125 transition-transform duration-700"
             onError={(e) => {
@@ -233,7 +233,7 @@ export default function Home() {
         <div className="bg-gradient-to-br from-white/60 to-white/10 dark:from-slate-900/60 dark:to-black/20 rounded-[8px] p-8 md:p-12 flex flex-col md:flex-row items-center gap-12 overflow-hidden">
           <div className="w-full md:w-5/12 order-2 md:order-1 relative h-72 md:h-96 pointer-events-none mt-10 md:mt-0">
             <img
-              src="/me2.png"
+              src="/me2.webp"
               alt="Aqil focused on laptop"
               className="absolute bottom-[-2rem] md:bottom-[-4rem] left-1/2 -translate-x-1/2 w-[160%] h-[160%] md:w-[170%] md:h-[170%] object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.3)] z-10 origin-bottom"
               onError={(e) => {
