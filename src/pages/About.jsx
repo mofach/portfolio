@@ -6,6 +6,7 @@ import {
   Code,
   Users,
   ChevronDown,
+  MapPin,
 } from "lucide-react";
 import { personalInfo, skills } from "../data/portfolio";
 
@@ -37,8 +38,12 @@ export default function About() {
   const educationData = [
     {
       title: "Universitas Teknologi Bandung",
+      location:
+        "Jl. Soekarno-Hatta No.378, Kb. Lega, Kec. Bojongloa Kidul, Kota Bandung, Jawa Barat 40235",
+      locationUrl: "https://maps.app.goo.gl/KhkQ82P71qvBgvqD6",
       subtitle: "Informatics Engineering - Computer and Network Security",
       period: "September 2022 - June 2026 (7 Semester, 3.5 Year)",
+      status: null,
       scoreLabel: "GPA",
       score: "3.80",
       descriptionTitle: "Thesis",
@@ -52,8 +57,12 @@ export default function About() {
     },
     {
       title: "SMK Negeri 1 Majalaya",
+      location:
+        "Jl. H. Idris Jl. Rancajigang No.99, Sukamukti, Kec. Majalaya, Kabupaten Bandung, Jawa Barat 40382",
+      locationUrl: "https://maps.app.goo.gl/NrY7mAXdevfZsaju8",
       subtitle: "Computer and Network Engineering",
       period: "July 2019 - June 2022",
+      status: null,
       scoreLabel: "Average Final Score",
       score: "87.3",
       descriptionTitle: null,
@@ -72,6 +81,7 @@ export default function About() {
       title: "Bangkit Academy 2024 Batch 2",
       subtitle: "Cloud Computing Cohort",
       period: "Sep 2024 - Dec 2024",
+      status: "Independent Study Program",
       scoreLabel: "Average Final Score",
       score: "92.50 (A)",
       descriptionTitle: "Capstone Project (Product Based)",
@@ -109,8 +119,12 @@ export default function About() {
     },
     {
       title: "Kantor Desa Talun",
+      location:
+        "Awilega Ciekek No.55, RT.02/RW.01, Talun, Kec. Ibun, Kabupaten Bandung, Jawa Barat 40383",
+      locationUrl: "https://maps.app.goo.gl/dsTeY3WZA6SfkjW29",
       subtitle: "IT Support & Front Office",
       period: "Jul 2021 - Sep 2021",
+      status: "Vocational Middle School Internship",
       scoreLabel: "Final Score",
       score: "93.86",
       descriptionTitle: null,
@@ -407,8 +421,26 @@ function ShowcaseCard({ data, accentColor }) {
         <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">
           {data.title}
         </h3>
+
+        {/* Logika untuk memunculkan Alamat & Ikon jika datanya ada */}
+        {data.location && (
+          <a
+            href={data.locationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            // font-bold dihapus dan diganti menjadi font-normal
+            className="flex items-start gap-1.5 mt-2 text-base md:text-lg font-normal text-slate-900 dark:text-white hover:text-[var(--color-primary)] dark:hover:text-[var(--color-primary)] transition-colors group"
+          >
+            <MapPin
+              size={20}
+              className="shrink-0 mt-0.5 group-hover:scale-110 transition-transform"
+            />
+            <span className="leading-snug">{data.location}</span>
+          </a>
+        )}
+
         <p
-          className="font-bold text-base md:text-lg mt-1"
+          className="font-bold text-base md:text-lg mt-2"
           style={{ color: accentColor }}
         >
           {data.subtitle}
@@ -424,6 +456,19 @@ function ShowcaseCard({ data, accentColor }) {
             </span>
           </div>
 
+          {/* Menampilkan Status jika datanya tersedia */}
+          {data.status && (
+            <div className="flex flex-col md:flex-row md:items-start gap-1 md:gap-4 border-b border-slate-200/50 dark:border-slate-700/50 pb-3">
+              <span className="text-sm font-semibold text-slate-500 dark:text-slate-400 w-32 shrink-0 md:mt-0.5">
+                Status
+              </span>
+              <span className="text-sm md:text-base font-bold text-slate-800 dark:text-slate-200">
+                {data.status}
+              </span>
+            </div>
+          )}
+
+          {/* Menampilkan Nilai/GPA jika datanya tersedia */}
           {data.score && (
             <div className="flex flex-col md:flex-row md:items-start gap-1 md:gap-4 border-b border-slate-200/50 dark:border-slate-700/50 pb-3">
               <span className="text-sm font-semibold text-slate-500 dark:text-slate-400 w-32 shrink-0 md:mt-0.5">
